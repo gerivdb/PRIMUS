@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_entropy_guard",
+  "category": "detectors",
+  "description": "Compare l'implémentation actuelle d'une procédure avec sa spécification M3, détecte les écarts (dérive d'entropie procédurale), déclenche une alerte ou une régénération automatique, et enregistre l'entropie procédurale dans DAX.",
+  "input": {
+    "procedure_path": {
+      "type": "string",
+      "description": "Chemin vers le fichier de procédure actuel"
+    },
+    "m3_spec_path": {
+      "type": "string",
+      "description": "Chemin vers le fichier de spec M3 .md"
+    },
+    "dax_db_path": {
+      "type": "string",
+      "description": "Chemin vers la base de données DAX skills_database.db (optionnel)"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "EntropyResult {drift_detected: bool, entropy_score: float, differences: [], should_regenerate: bool, errors: []}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (sqlite3, hashlib, datetime, json, pathlib, re)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS"]
+}
