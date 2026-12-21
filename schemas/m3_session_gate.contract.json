@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_session_gate",
+  "category": "validation",
+  "description": "Avant toute exécution de workflow, vérifie que toutes les dépendances M3 sont présentes (KEEL, CUBE-A, RHAI, etc.), que chaque synapse a sa preuve observable, et que chaque citoyen VEX est déclaré. Bloque (exit != 0) si une dépendance M3 manque.",
+  "input": {
+    "workflow_name": {
+      "type": "string",
+      "description": "Nom du workflow à valider avant exécution"
+    },
+    "required_deps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Liste des dépendances M3 requises (ex: ['KEEL_DagEngine', 'CUBE_A_cubical_persistence', 'RHAI_validator'])"
+    },
+    "synapses": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "Liste des synapses à valider (chacune doit avoir proof_ref observable)"
+    },
+    "vex_citizens": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Liste des citoyens VEX à vérifier comme déclarés"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "SessionGateResult {gate_passed: bool, missing_deps: [], missing_proofs: [], missing_citizens: [], timestamp_utc: str, hash_sha256: str}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (importlib, hashlib, datetime, pathlib, json)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS"]
+}
