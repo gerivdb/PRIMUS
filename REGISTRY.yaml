@@ -1,675 +1,865 @@
----
 name: PRIMUS
-version: "1.0.0"
+version: 1.0.0
 description: Registre des primitives de l'écosystème gerivdb
 strate: L4
 priority: P1
 primitives:
-  - name: registry-loader
-    version: "1.0.0"
-    type: executor
-    strate: L4
-    priority: P1
-    input:
-      registry_path:
-        type: string
-        description: "Chemin vers REGISTRY.yaml ou répertoire primitives/"
-      validate:
-        type: boolean
-        default: true
-        description: "Valider les schémas après chargement"
-    output:
-      loaded_count:
-        type: int
-        description: "Nombre de primitives chargées"
-      registry:
-        type: object
-        description: "Registre indexé {name: primitive}"
-      errors:
-        type: list
-        description: "Liste des erreurs de chargement"
-    tools:
-      - workflow-anything
-      - cli-anything
-  - name: repo-tree-parser
-    version: "1.0.0"
-    type: parser
-    strate: L4
-    priority: P1
-    input:
-      repo_path:
-        type: string
-        description: "Chemin vers la racine du dépôt"
-      include_hidden:
-        type: boolean
-        default: false
-    output:
-      tree:
-        type: object
-        description: "Arborescence du dépôt"
-      file_count:
-        type: int
-    tools:
-      - workflow-anything
-  - name: json-schema-validator
-    version: "1.0.0"
-    type: validator
-    strate: L4
-    priority: P1
-    input:
-      schema_path:
-        type: string
-      data:
-        type: object
-    output:
-      valid:
-        type: boolean
-      errors:
-        type: list
-    tools:
-      - cli-anything
-  - name: frontmatter-intent-validator
-    version: "1.0.0"
-    type: validator
-    strate: L4
-    priority: P1
-    input:
-      file_path:
-        type: string
-      intent_hash:
-        type: string
-    output:
-      valid:
-        type: boolean
-      errors:
-        type: list
-    tools:
-      - cli-anything
-  - name: intent-hash-generator
-    version: "1.0.0"
-    type: transformer
-    strate: L4
-    priority: P1
-    input:
-      context:
-        type: string
-      date:
-        type: string
-    output:
-      intent_hash:
-        type: string
-    tools:
-      - cli-anything
-  - name: phi-calc
-    version: "1.0.0"
-    type: calculator
-    strate: L4
-    priority: P1
-    input:
-      numerator:
-        type: number
-      denominator:
-        type: number
-    output:
-      phi:
-        type: number
-    tools:
-      - workflow-anything
-  - name: workflow-runner
-    version: "1.0.0"
-    type: executor
-    strate: L4
-    priority: P1
-    input:
-      workflow_path:
-        type: string
-      dry_run:
-        type: boolean
-        default: false
-    output:
-      status:
-        type: string
-      steps_executed:
-        type: int
-    tools:
-      - workflow-anything
-  - name: dag-query
-    version: "1.0.0"
-    type: query
-    strate: L4
-    priority: P1
-    input:
-      dag_path:
-        type: string
-      query:
-        type: string
-    output:
-      result:
-        type: object
-    tools:
-      - workflow-anything
-  - name: gitignore-audit
-    version: "1.0.0"
-    type: validator
-    strate: L4
-    priority: P1
-    input:
-      repo_root:
-        type: string
-        description: "Chemin vers la racine du dépôt git"
-    output:
-      ignored_count:
-        type: int
-      staged_count:
-        type: int
-      conflict_count:
-        type: int
-      error:
-        type: string
-        nullable: true
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/tools/gitignore-audit.py
-  - name: mcp-scope-check
-    version: "1.0.0"
-    type: validator
-    strate: L4
-    priority: P1
-    input:
-      path:
-        type: string
-        description: "Chemin à vérifier"
-    output:
-      path:
-        type: string
-      exists:
-        type: boolean
-      mcp_scope:
-        type: boolean
-      shell_scope:
-        type: boolean
-      recommended_tool:
-        type: string
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/tools/mcp-scope-check.py
-  - name: tool-schema-validator
-    version: "1.0.0"
-    type: validator
-    strate: L4
-    priority: P1
-    input:
-      tools:
-        type: array
-        items:
-          type: object
-      schema:
-        type: object
-        nullable: true
-    output:
-      valid:
-        type: boolean
-      valid_count:
-        type: int
-      invalid_count:
-        type: int
-      errors:
-        type: list
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/tools/tool-schema-validator.py
-  - name: yaml-editor
-    version: "1.0.0"
-    type: validator
-    strate: L4
-    priority: P1
-    input:
-      path:
-        type: string
-      data:
-        type: object
-    output:
-      path:
-        type: string
-      bytes_written:
-        type: int
-      error:
-        type: string
-        nullable: true
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/tools/yaml-editor.py
-  - name: confidence
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      probabilities:
-        type: array
-        items:
-          type: number
-    output:
-      confidence:
-        type: number
-        minimum: 0
-        maximum: 1
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/localjev-upstream
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
-  - name: normalize-distribution
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      probabilities:
-        type: array
-        items:
-          type: number
-    output:
-      normalized:
-        type: array
-        items:
-          type: number
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/localjev-upstream
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
-  - name: extract-json
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      text:
-        type: string
-    output:
-      json:
-        type: object
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/localjev-upstream
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
-  - name: prepare-questions
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      questions:
-        type: object
-        additionalProperties:
-          type: object
-    output:
-      prepared:
-        type: array
-        items:
-          type: object
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/localjev-upstream
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
-  - name: build-output-schema
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      questions:
-        type: array
-        items:
-          type: object
-    output:
-      schema:
-        type: object
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/localjev-upstream
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
-  - name: decode-answers
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      raw:
-        type: object
-      questions:
-        type: array
-        items:
-          type: object
-    output:
-      answers:
-        type: object
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/localjev-upstream
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
-  - name: validate-system-one-request
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      request:
-        type: object
-    output:
-      valid:
-        type: boolean
-      error_count:
-        type: int
-      errors:
-        type: list
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/localjev-upstream
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
-  - name: benchmark-latency
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      url:
-        type: string
-      runs:
-        type: int
-        default: 10
-      payload:
-        type: object
-        nullable: true
-      timeout:
-        type: number
-        default: 10.0
-    output:
-      avg_ms:
-        type: number
-      median_ms:
-        type: number
-      min_ms:
-        type: number
-      max_ms:
-        type: number
-      error:
-        type: string
-        nullable: true
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/benchmark_latency.py
-  - name: entropy-monitor
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      probabilities:
-        type: array
-        items:
-          type: number
-    output:
-      entropy:
-        type: number
-      normalized_entropy:
-        type: number
-      max_entropy:
-        type: number
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/entropy_monitor.py
-  - name: generate-validation-report
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      results:
-        type: array
-        items:
-          type: object
-    output:
-      summary:
-        type: object
-      details:
-        type: array
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/generate_validation_report.py
-  - name: integration-score
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      contract_score:
-        type: number
-      matrix_score:
-        type: number
-      crosslink_score:
-        type: number
-    output:
-      overall:
-        type: number
-      status:
-        type: string
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/integration_score.py
-  - name: model-selector
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      models:
-        type: array
-        items:
-          type: object
-      min_size_mb:
-        type: int
-        default: 0
-    output:
-      best_model:
-        type: string
-        nullable: true
-      best_size_mb:
-        type: number
-      all_candidates:
-        type: array
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/model_selector.py
-  - name: service-lifecycle
-    version: "1.0.0"
-    type: logic
-    strate: L4
-    priority: P1
-    input:
-      services:
-        type: array
-        items:
-          type: object
-    output:
-      valid:
-        type: boolean
-      error_count:
-        type: int
-      errors:
-        type: list
-    tools:
-      - workflow-anything
-    source_repo: gerivdb/JEVX
-    reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/service_lifecycle.py
-  - name: meta-detector
-    version: "1.0.0"
-    type: detector
-    strate: L4
-    priority: P1
-    input:
-      sources:
-        type: array
-        items:
-          type: string
-        description: "Liste des sources méta à scanner"
-    output:
-      detection:
-        type: object
-        description: "Résultat du scan des sources méta"
-      status:
-        type: string
-    tools:
-      - workflow-anything
-      - filesystem
-    source_repo: gerivdb/AUTO-DEV
-    reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/meta_detector.py
-  - name: meta-planner
-    version: "1.0.0"
-    type: planner
-    strate: L4
-    priority: P1
-    input:
-      detection:
-        type: object
-        description: "Résultat du scan méta"
-    output:
-      plan:
-        type: object
-        description: "Plan d'action avec PRD/MOC et tâches"
-      tasks:
-        type: list
-    tools:
-      - workflow-anything
-      - yaml-writer
-    source_repo: gerivdb/AUTO-DEV
-    reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/meta_planner.py
-  - name: meta-executor
-    version: "1.0.0"
-    type: executor
-    strate: L4
-    priority: P1
-    input:
-      detection:
-        type: object
-        description: "Résultat du scan méta"
-      repo_cible:
-        type: string
-        description: "Repo cible pour l'implémentation"
-    output:
-      result:
-        type: object
-        description: "Résultat du cycle P1->P7"
-      meta_result:
-        type: object
-        description: "Résultat de la méta-détection S0"
-    tools:
-      - workflow-anything
-      - cycle-runner
-    source_repo: gerivdb/AUTO-DEV
-    reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/meta_executor.py
-  - name: meta-trace
-    version: "1.0.0"
-    type: tracer
-    strate: L4
-    priority: P1
-    input:
-      plan:
-        type: object
-        description: "Plan d'action méta"
-      result:
-        type: object
-        description: "Résultat de l'exécution"
-    output:
-      trace:
-        type: object
-        description: "Traçabilité NEXUS/WAZAA/MIMIR"
-      nexus_event:
-        type: object
-        description: "Event NEXUS WAL"
-      wazaa_event:
-        type: object
-        description: "Event WAZAA"
-      mimir_log:
-        type: string
-        description: "Log MIMIR"
-    tools:
-      - workflow-anything
-      - nexus-writer
-      - wazaa-publisher
-    source_repo: gerivdb/AUTO-DEV
-    reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/meta_trace.py
-  - name: S0-meta-detection
-    version: "1.0.0"
-    type: detector
-    strate: L4
-    priority: P0
-    input:
-      repo_cible:
-        type: string
-        description: "Repo cible pour le cycle AUTO-DEV"
-      axe:
-        type: string
-        description: "Axe de travail"
-    output:
-      meta_result:
-        type: object
-        description: "Résultat de la méta-détection S0"
-      detection:
-        type: object
-        description: "Résultat du scan des 7 sources"
-      plan:
-        type: object
-        description: "Plan d'action méta"
-    tools:
-      - workflow-anything
-      - meta-detector
-      - meta-planner
-      - meta-executor
-    source_repo: gerivdb/AUTO-DEV
-    reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/cycle_runner.py
-  - name: yaml_parser
-    version: "1.0.0"
-    type: parser
-    strate: L4
-    priority: P1
-    input:
-      content:
-        type: string
-        description: "Contenu YAML brut à parser"
-    output:
+- name: registry-loader
+  version: 1.0.0
+  type: executor
+  strate: L4
+  priority: P1
+  input:
+    registry_path:
+      type: string
+      description: Chemin vers REGISTRY.yaml ou répertoire primitives/
+    validate:
+      type: boolean
+      default: true
+      description: Valider les schémas après chargement
+  output:
+    loaded_count:
+      type: int
+      description: Nombre de primitives chargées
+    registry:
       type: object
-      description: "Objet Python parsé (dict ou list)"
-    tools: []
-  - name: text_line_parser
-    version: "1.0.0"
-    type: parser
-    strate: L4
-    priority: P1
-    input:
-      content:
-        type: string
-        description: "Contenu texte brut à parser"
-      comment_char:
-        type: string
-        default: "#"
-        description: "Caractère indiquant un commentaire"
-      strip:
-        type: boolean
-        default: true
-        description: "Supprimer les espaces en début/fin de ligne"
-    output:
+      description: 'Registre indexé {name: primitive}'
+    errors:
+      type: list
+      description: Liste des erreurs de chargement
+  tools:
+  - workflow-anything
+  - cli-anything
+- name: repo-tree-parser
+  version: 1.0.0
+  type: parser
+  strate: L4
+  priority: P1
+  input:
+    repo_path:
+      type: string
+      description: Chemin vers la racine du dépôt
+    include_hidden:
+      type: boolean
+      default: false
+  output:
+    tree:
+      type: object
+      description: Arborescence du dépôt
+    file_count:
+      type: int
+  tools:
+  - workflow-anything
+- name: json-schema-validator
+  version: 1.0.0
+  type: validator
+  strate: L4
+  priority: P1
+  input:
+    schema_path:
+      type: string
+    data:
+      type: object
+  output:
+    valid:
+      type: boolean
+    errors:
+      type: list
+  tools:
+  - cli-anything
+- name: frontmatter-intent-validator
+  version: 1.0.0
+  type: validator
+  strate: L4
+  priority: P1
+  input:
+    file_path:
+      type: string
+    intent_hash:
+      type: string
+  output:
+    valid:
+      type: boolean
+    errors:
+      type: list
+  tools:
+  - cli-anything
+- name: intent-hash-generator
+  version: 1.0.0
+  type: transformer
+  strate: L4
+  priority: P1
+  input:
+    context:
+      type: string
+    date:
+      type: string
+  output:
+    intent_hash:
+      type: string
+  tools:
+  - cli-anything
+- name: phi-calc
+  version: 1.0.0
+  type: calculator
+  strate: L4
+  priority: P1
+  input:
+    numerator:
+      type: number
+    denominator:
+      type: number
+  output:
+    phi:
+      type: number
+  tools:
+  - workflow-anything
+- name: workflow-runner
+  version: 1.0.0
+  type: executor
+  strate: L4
+  priority: P1
+  input:
+    workflow_path:
+      type: string
+    dry_run:
+      type: boolean
+      default: false
+  output:
+    status:
+      type: string
+    steps_executed:
+      type: int
+  tools:
+  - workflow-anything
+- name: dag-query
+  version: 1.0.0
+  type: query
+  strate: L4
+  priority: P1
+  input:
+    dag_path:
+      type: string
+    query:
+      type: string
+  output:
+    result:
+      type: object
+  tools:
+  - workflow-anything
+- name: gitignore-audit
+  version: 1.0.0
+  type: validator
+  strate: L4
+  priority: P1
+  input:
+    repo_root:
+      type: string
+      description: Chemin vers la racine du dépôt git
+  output:
+    ignored_count:
+      type: int
+    staged_count:
+      type: int
+    conflict_count:
+      type: int
+    error:
+      type: string
+      nullable: true
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/tools/gitignore-audit.py
+- name: mcp-scope-check
+  version: 1.0.0
+  type: validator
+  strate: L4
+  priority: P1
+  input:
+    path:
+      type: string
+      description: Chemin à vérifier
+  output:
+    path:
+      type: string
+    exists:
+      type: boolean
+    mcp_scope:
+      type: boolean
+    shell_scope:
+      type: boolean
+    recommended_tool:
+      type: string
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/tools/mcp-scope-check.py
+- name: tool-schema-validator
+  version: 1.0.0
+  type: validator
+  strate: L4
+  priority: P1
+  input:
+    tools:
+      type: array
+      items:
+        type: object
+    schema:
+      type: object
+      nullable: true
+  output:
+    valid:
+      type: boolean
+    valid_count:
+      type: int
+    invalid_count:
+      type: int
+    errors:
+      type: list
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/tools/tool-schema-validator.py
+- name: yaml-editor
+  version: 1.0.0
+  type: validator
+  strate: L4
+  priority: P1
+  input:
+    path:
+      type: string
+    data:
+      type: object
+  output:
+    path:
+      type: string
+    bytes_written:
+      type: int
+    error:
+      type: string
+      nullable: true
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/tools/yaml-editor.py
+- name: confidence
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    probabilities:
+      type: array
+      items:
+        type: number
+  output:
+    confidence:
+      type: number
+      minimum: 0
+      maximum: 1
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/localjev-upstream
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
+- name: normalize-distribution
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    probabilities:
+      type: array
+      items:
+        type: number
+  output:
+    normalized:
+      type: array
+      items:
+        type: number
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/localjev-upstream
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
+- name: extract-json
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    text:
+      type: string
+  output:
+    json:
+      type: object
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/localjev-upstream
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
+- name: prepare-questions
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    questions:
+      type: object
+      additionalProperties:
+        type: object
+  output:
+    prepared:
+      type: array
+      items:
+        type: object
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/localjev-upstream
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
+- name: build-output-schema
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    questions:
+      type: array
+      items:
+        type: object
+  output:
+    schema:
+      type: object
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/localjev-upstream
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
+- name: decode-answers
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    raw:
+      type: object
+    questions:
+      type: array
+      items:
+        type: object
+  output:
+    answers:
+      type: object
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/localjev-upstream
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
+- name: validate-system-one-request
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    request:
+      type: object
+  output:
+    valid:
+      type: boolean
+    error_count:
+      type: int
+    errors:
+      type: list
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/localjev-upstream
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/localjev-upstream/src/engine.ts
+- name: benchmark-latency
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    url:
+      type: string
+    runs:
+      type: int
+      default: 10
+    payload:
+      type: object
+      nullable: true
+    timeout:
+      type: number
+      default: 10.0
+  output:
+    avg_ms:
+      type: number
+    median_ms:
+      type: number
+    min_ms:
+      type: number
+    max_ms:
+      type: number
+    error:
+      type: string
+      nullable: true
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/benchmark_latency.py
+- name: entropy-monitor
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    probabilities:
+      type: array
+      items:
+        type: number
+  output:
+    entropy:
+      type: number
+    normalized_entropy:
+      type: number
+    max_entropy:
+      type: number
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/entropy_monitor.py
+- name: generate-validation-report
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    results:
+      type: array
+      items:
+        type: object
+  output:
+    summary:
+      type: object
+    details:
+      type: array
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/generate_validation_report.py
+- name: integration-score
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    contract_score:
+      type: number
+    matrix_score:
+      type: number
+    crosslink_score:
+      type: number
+  output:
+    overall:
+      type: number
+    status:
+      type: string
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/integration_score.py
+- name: model-selector
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    models:
+      type: array
+      items:
+        type: object
+    min_size_mb:
+      type: int
+      default: 0
+  output:
+    best_model:
+      type: string
+      nullable: true
+    best_size_mb:
+      type: number
+    all_candidates:
+      type: array
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/model_selector.py
+- name: service-lifecycle
+  version: 1.0.0
+  type: logic
+  strate: L4
+  priority: P1
+  input:
+    services:
+      type: array
+      items:
+        type: object
+  output:
+    valid:
+      type: boolean
+    error_count:
+      type: int
+    errors:
+      type: list
+  tools:
+  - workflow-anything
+  source_repo: gerivdb/JEVX
+  reference_impl: D:/DO/WEB/TOOLS/L4-TOOLS/JEVX/scripts/service_lifecycle.py
+- name: meta-detector
+  version: 1.0.0
+  type: detector
+  strate: L4
+  priority: P1
+  input:
+    sources:
       type: array
       items:
         type: string
-      description: "Liste des lignes non vides et non commentées"
-    tools: []
-
+      description: Liste des sources méta à scanner
+  output:
+    detection:
+      type: object
+      description: Résultat du scan des sources méta
+    status:
+      type: string
+  tools:
+  - workflow-anything
+  - filesystem
+  source_repo: gerivdb/AUTO-DEV
+  reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/meta_detector.py
+- name: meta-planner
+  version: 1.0.0
+  type: planner
+  strate: L4
+  priority: P1
+  input:
+    detection:
+      type: object
+      description: Résultat du scan méta
+  output:
+    plan:
+      type: object
+      description: Plan d'action avec PRD/MOC et tâches
+    tasks:
+      type: list
+  tools:
+  - workflow-anything
+  - yaml-writer
+  source_repo: gerivdb/AUTO-DEV
+  reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/meta_planner.py
+- name: meta-executor
+  version: 1.0.0
+  type: executor
+  strate: L4
+  priority: P1
+  input:
+    detection:
+      type: object
+      description: Résultat du scan méta
+    repo_cible:
+      type: string
+      description: Repo cible pour l'implémentation
+  output:
+    result:
+      type: object
+      description: Résultat du cycle P1->P7
+    meta_result:
+      type: object
+      description: Résultat de la méta-détection S0
+  tools:
+  - workflow-anything
+  - cycle-runner
+  source_repo: gerivdb/AUTO-DEV
+  reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/meta_executor.py
+- name: meta-trace
+  version: 1.0.0
+  type: tracer
+  strate: L4
+  priority: P1
+  input:
+    plan:
+      type: object
+      description: Plan d'action méta
+    result:
+      type: object
+      description: Résultat de l'exécution
+  output:
+    trace:
+      type: object
+      description: Traçabilité NEXUS/WAZAA/MIMIR
+    nexus_event:
+      type: object
+      description: Event NEXUS WAL
+    wazaa_event:
+      type: object
+      description: Event WAZAA
+    mimir_log:
+      type: string
+      description: Log MIMIR
+  tools:
+  - workflow-anything
+  - nexus-writer
+  - wazaa-publisher
+  source_repo: gerivdb/AUTO-DEV
+  reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/meta_trace.py
+- name: S0-meta-detection
+  version: 1.0.0
+  type: detector
+  strate: L4
+  priority: P0
+  input:
+    repo_cible:
+      type: string
+      description: Repo cible pour le cycle AUTO-DEV
+    axe:
+      type: string
+      description: Axe de travail
+  output:
+    meta_result:
+      type: object
+      description: Résultat de la méta-détection S0
+    detection:
+      type: object
+      description: Résultat du scan des 7 sources
+    plan:
+      type: object
+      description: Plan d'action méta
+  tools:
+  - workflow-anything
+  - meta-detector
+  - meta-planner
+  - meta-executor
+  source_repo: gerivdb/AUTO-DEV
+  reference_impl: D:/DO/WEB/TOOLS/L2-PLATFORM/auto-dev/agents/cycle_runner.py
+- name: yaml_parser
+  version: 1.0.0
+  type: parser
+  strate: L4
+  priority: P1
+  input:
+    content:
+      type: string
+      description: Contenu YAML brut à parser
+  output:
+    type: object
+    description: Objet Python parsé (dict ou list)
+  tools: []
+- name: text_line_parser
+  version: 1.0.0
+  type: parser
+  strate: L4
+  priority: P1
+  input:
+    content:
+      type: string
+      description: Contenu texte brut à parser
+    comment_char:
+      type: string
+      default: '#'
+      description: Caractère indiquant un commentaire
+    strip:
+      type: boolean
+      default: true
+      description: Supprimer les espaces en début/fin de ligne
+  output:
+    type: array
+    items:
+      type: string
+    description: Liste des lignes non vides et non commentées
+  tools: []
+- name: compound_node_formatter
+  version: 1.0.0
+  type: formatter
+  strate: L4
+  priority: P1
+  input:
+    nodes:
+      type: array
+      items:
+        type: object
+      description: Liste de nœuds bruts à normaliser en CompoundNode
+  output:
+    type: array
+    items:
+      type: object
+      description: CompoundNode[] normalisé (id, type, content, metadata, children)
+  tools: []
+- name: m3_procedure_compiler
+  version: 1.0.0
+  type: deduction
+  strate: L4
+  priority: P1
+  input:
+    atom_path:
+      type: string
+      description: Chemin absolu vers le fichier .md de spec atome M3
+    output_path:
+      type: string
+      description: Chemin absolu vers le fichier de procedure genere (optionnel, ecrit sur stdout si absent)
+  output:
+    type: object
+    description: ProcedureCompileResult {procedure_code: str, hash_sha256: str, timestamp_utc: str, valid: bool, errors: []}
+  tools: []
+- name: m3_session_gate
+  version: 1.0.0
+  type: validation
+  strate: L4
+  priority: P1
+  input:
+    workflow_name:
+      type: string
+      description: Nom du workflow à valider avant exécution
+    required_deps:
+      type: array
+      items: { type: string }
+      description: Liste des dépendances M3 requises
+    synapses:
+      type: array
+      items: { type: object }
+      description: Liste des synapses à valider (chacune doit avoir proof_ref observable)
+    vex_citizens:
+      type: array
+      items: { type: string }
+      description: Liste des citoyens VEX à vérifier comme déclarés
+  output:
+    type: object
+    description: SessionGateResult {gate_passed: bool, missing_deps: [], missing_proofs: [], missing_citizens: [], timestamp_utc: str, hash_sha256: str}
+  tools: []
+- name: m3_synapse_engine
+  version: 1.0.0
+  type: deduction
+  strate: L4
+  priority: P1
+  input:
+    synapses:
+      type: array
+      items: { type: object }
+      description: Liste des synapses avec id, condition, action, proof_ref, edges (dépendances)
+    gate_result:
+      type: object
+      description: Résultat du M3 Session Gate (gate_passed doit être true)
+  output:
+    type: object
+    description: SynapseEngineResult {executed: [], cycles_detected: [], wal_traces: [], overall_ok: bool, timestamp_utc: str, hash_sha256: str}
+  tools: []
+- name: m3_citizen_auto_enroller
+  version: 1.0.0
+  type: detectors
+  strate: L4
+  priority: P1
+  input:
+    skills_dir:
+      type: string
+      description: Chemin absolu vers le répertoire des skills M3 (L4-TOOLS/SKILLS/)
+    vex_path:
+      type: string
+      description: Chemin absolu vers le fichier vex.yaml (optionnel)
+  output:
+    type: object
+    description: CitizenEnrollerResult {citizens: [], vex_entries: [], created_count: int, errors: []}
+  tools: []
+- name: m3_proof_recorder
+  version: 1.0.0
+  type: validation
+  strate: L4
+  priority: P1
+  input:
+    file_path:
+      type: string
+      description: Chemin absolu vers le fichier à prouver
+    action:
+      type: string
+      description: Nom de l'action effectuée
+    entity_name:
+      type: string
+      description: Nom de l'entité concernée
+    details:
+      type: string
+      description: Détails de la preuve
+    skill:
+      type: string
+      description: Nom du skill associé
+    citizen:
+      type: string
+      description: Nom du citizen associé
+    dax_db_path:
+      type: string
+      description: Chemin vers la base de données DAX skills_database.db (optionnel)
+    ragx_vault_path:
+      type: string
+      description: Chemin vers le vault RAGX sources (optionnel)
+  output:
+    type: object
+    description: ProofRecordResult {proof_recorded: bool, hash_sha256: str, timestamp_utc: str, dax_inserted: bool, ragx_ingested: bool, proof_id: str, errors: []}
+  tools: []
+- name: m3_efficiency_loop
+  version: 1.0.0
+  type: detectors
+  strate: L4
+  priority: P2
+  input:
+    procedure_name:
+      type: string
+      description: Nom de la procédure mesurée
+    execution_time_ms:
+      type: number
+      description: Temps d'exécution en millisecondes
+    threshold_ms:
+      type: number
+      description: Seuil d'inefficacité (ms)
+      default: 1000
+    execution_count:
+      type: integer
+      description: Nombre d'exécutions de la procédure
+      default: 1
+    dax_db_path:
+      type: string
+      description: Chemin vers la base de données DAX skills_database.db (optionnel)
+  output:
+    type: object
+    description: EfficiencyResult {is_inefficient: bool, efficiency_score: float, should_regenerate: bool, metrics_recorded: bool, errors: []}
+  tools: []
+- name: m3_to_primus_compiler
+  version: 1.0.0
+  type: deduction
+  strate: L4
+  priority: P2
+  input:
+    atoms_dir:
+      type: string
+      description: Chemin absolu vers le répertoire des atomes M3
+    output_dir:
+      type: string
+      description: Chemin absolu vers le répertoire de sortie PRIMUS primitives (optionnel)
+  output:
+    type: object
+    description: PrimusCompileResult {generated_primitives: [], schemas_created: [], tests_created: [], errors: []}
+  tools: []
+- name: m3_entropy_guard
+  version: 1.0.0
+  type: detectors
+  strate: L4
+  priority: P2
+  input:
+    procedure_path:
+      type: string
+      description: Chemin vers le fichier de procédure actuel
+    m3_spec_path:
+      type: string
+      description: Chemin vers le fichier de spec M3 .md
+    dax_db_path:
+      type: string
+      description: Chemin vers la base de données DAX skills_database.db (optionnel)
+  output:
+    type: object
+    description: EntropyResult {drift_detected: bool, entropy_score: float, differences: [], should_regenerate: bool, errors: []}
+  tools: []
+metadata: !!python/object/apply:collections.OrderedDict
+- - - last_updated
+    - '2026-12-18T02:58:00Z'
+  - - source
+    - PRIMUS REGISTRY.yaml + disk_scan_repair_D-5
