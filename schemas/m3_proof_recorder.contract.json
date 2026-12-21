@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_proof_recorder",
+  "category": "validation",
+  "description": "Enregistre automatiquement une preuve matérielle (hash SHA-256 + timestamp UTC) dans DAX proofs/wal_entries et distille dans le vault RAGX. Échoue (fail hard) si l'enregistrement DAX échoue.",
+  "input": {
+    "file_path": {
+      "type": "string",
+      "description": "Chemin absolu vers le fichier à prouver"
+    },
+    "action": {
+      "type": "string",
+      "description": "Nom de l'action effectuée"
+    },
+    "entity_name": {
+      "type": "string",
+      "description": "Nom de l'entité concernée"
+    },
+    "details": {
+      "type": "string",
+      "description": "Détails de la preuve"
+    },
+    "skill": {
+      "type": "string",
+      "description": "Nom du skill associé"
+    },
+    "citizen": {
+      "type": "string",
+      "description": "Nom du citizen associé"
+    },
+    "dax_db_path": {
+      "type": "string",
+      "description": "Chemin vers la base de données DAX skills_database.db (optionnel)"
+    },
+    "ragx_vault_path": {
+      "type": "string",
+      "description": "Chemin vers le vault RAGX sources (optionnel)"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "ProofRecordResult {proof_recorded: bool, hash_sha256: str, timestamp_utc: str, dax_inserted: bool, ragx_ingested: bool, proof_id: str, errors: []}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (sqlite3, hashlib, datetime, json, pathlib)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS"]
+}
