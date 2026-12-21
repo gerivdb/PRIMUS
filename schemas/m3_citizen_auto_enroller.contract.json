@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_citizen_auto_enroller",
+  "category": "detectors",
+  "description": "Scanne un répertoire de skills M3 pour générer automatiquement des déclarations de citoyens VEX (vex.yaml) avec auto_start, restart_policy, max_restarts, health_check, lock_file, log_file.",
+  "input": {
+    "skills_dir": {
+      "type": "string",
+      "description": "Chemin absolu vers le répertoire des skills M3 (L4-TOOLS/SKILLS/)"
+    },
+    "vex_path": {
+      "type": "string",
+      "description": "Chemin absolu vers le fichier vex.yaml (optionnel)"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "CitizenEnrollerResult {citizens: [], vex_entries: [], created_count: int, errors: []}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (yaml, pathlib, hashlib, datetime, json)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS"]
+}
