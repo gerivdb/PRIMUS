@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_synapse_engine",
+  "category": "deduction",
+  "description": "Moteur qui exécute un graphe de synapses M3 (condition d'entrée → action → preuve observable). Construit un DAG, détecte les cycles, vérifie la preuve observable de chaque synapse avant exécution, et écrit une trace WAL par exécution.",
+  "input": {
+    "synapses": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "Liste des synapses avec id, condition, action, proof_ref, edges (dépendances)"
+    },
+    "gate_result": {
+      "type": "object",
+      "description": "Résultat du M3 Session Gate (gate_passed doit être true)"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "SynapseEngineResult {executed: [], cycles_detected: [], wal_traces: [], overall_ok: bool, timestamp_utc: str, hash_sha256: str}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (hashlib, datetime, json, pathlib)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS"]
+}
