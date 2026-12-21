@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_efficiency_loop",
+  "category": "detectors",
+  "description": "Mesure le temps d'exécution de chaque geste procédural, détecte quand une procédure devient obsolète ou inefficace, déclenche une régénération via le M3 Procedure Compiler, et enregistre les métriques d'efficacité dans DAX.",
+  "input": {
+    "procedure_name": {
+      "type": "string",
+      "description": "Nom de la procédure mesurée"
+    },
+    "execution_time_ms": {
+      "type": "number",
+      "description": "Temps d'exécution en millisecondes"
+    },
+    "threshold_ms": {
+      "type": "number",
+      "description": "Seuil au-delà duquel la procédure est considérée inefficace",
+      "default": 1000
+    },
+    "execution_count": {
+      "type": "integer",
+      "description": "Nombre d'exécutions de la procédure",
+      "default": 1
+    },
+    "dax_db_path": {
+      "type": "string",
+      "description": "Chemin vers la base de données DAX skills_database.db (optionnel)"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "EfficiencyResult {is_inefficient: bool, efficiency_score: float, should_regenerate: bool, metrics_recorded: bool, errors: []}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (sqlite3, datetime, json)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS"]
+}
