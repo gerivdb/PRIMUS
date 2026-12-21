@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_procedure_compiler",
+  "category": "deduction",
+  "description": "Compile une spec d'atome M3 (unified-design/atoms/*.md ou ONTOLOGY/concepts/*.md) en procedure executable Python respectant les regles KiloCode (chemins absolus, imports directs, CREATE_NO_WINDOW, preuve SHA-256 + timestamp UTC).",
+  "input": {
+    "atom_path": {
+      "type": "string",
+      "description": "Chemin absolu vers le fichier .md de spec atome M3"
+    },
+    "output_path": {
+      "type": "string",
+      "description": "Chemin absolu vers le fichier de procedure genere (optionnel, ecrit sur stdout si absent)"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "ProcedureCompileResult {procedure_code: str, hash_sha256: str, timestamp_utc: str, valid: bool, errors: []}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (hashlib, datetime, pathlib, json, re)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS"]
+}
