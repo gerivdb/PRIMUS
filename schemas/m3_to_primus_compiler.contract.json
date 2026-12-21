@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_to_primus_compiler",
+  "category": "deduction",
+  "description": "Lit les atomes M3 (unified-design/atoms/*.md ou ONTOLOGY/concepts/*.md) et génère automatiquement les primitives PRIMUS correspondantes, leurs schémas et leurs tests unitaires.",
+  "input": {
+    "atoms_dir": {
+      "type": "string",
+      "description": "Chemin absolu vers le répertoire des atomes M3"
+    },
+    "output_dir": {
+      "type": "string",
+      "description": "Chemin absolu vers le répertoire de sortie PRIMUS primitives (optionnel)"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "PrimusCompileResult {generated_primitives: [], schemas_created: [], tests_created: [], errors: []}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (pathlib, hashlib, datetime, json, re)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS"]
+}
