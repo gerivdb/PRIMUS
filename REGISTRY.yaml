@@ -858,6 +858,35 @@ primitives:
     type: object
     description: EntropyResult {drift_detected: bool, entropy_score: float, differences: [], should_regenerate: bool, errors: []}
   tools: []
+- name: m3_meta_procedure_engine
+  version: 1.0.0
+  type: orchestrator
+  strate: L4
+  priority: P0
+  input:
+    procedure_ids:
+      type: array
+      items: { type: string }
+      description: Liste des IDs de procédures à exécuter (ex: ['IM-1', 'IM-2', ...])
+    mnemo_path:
+      type: string
+      description: Chemin absolu vers le fichier mnemo_persistence.json de Mnemo
+    hermes_path:
+      type: string
+      description: Chemin absolu vers le fichier MEMORY.md de HERMES
+    mimir_path:
+      type: string
+      description: Chemin absolu vers le fichier MEMORY_STATE.md de MIMIR
+    dax_db_path:
+      type: string
+      description: Chemin absolu vers la base de données DAX skills_database.db
+    ragx_vault_path:
+      type: string
+      description: Chemin absolu vers le vault RAGX sources (optionnel)
+  output:
+    type: object
+    description: MetaProcedureResult {executed_procedures: [], order_optimal: [], proofs_recorded: [], memoria_links: [], overall_ok: bool, timestamp_utc: str, hash_sha256: str}
+  tools: []
 metadata: !!python/object/apply:collections.OrderedDict
 - - - last_updated
     - '2026-12-18T02:58:00Z'

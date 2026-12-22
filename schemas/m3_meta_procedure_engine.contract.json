@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "m3_meta_procedure_engine",
+  "category": "orchestrator",
+  "description": "Engine métapoétique de procédure qui orchestre toutes les procédures IM-1 à IM-8 dans l'ordre optimal, fait le lien entre la mémoire procédurale du pôle mémoriel (Mnemo, HERMES, MIMIR) et les procédures, enregistre les preuves matérielles dans DAX, et garantit la reproductibilité via hash SHA-256 + timestamp UTC.",
+  "input": {
+    "procedure_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Liste des IDs de procédures à exécuter (ex: ['IM-1', 'IM-2', ...])"
+    },
+    "mnemo_path": {
+      "type": "string",
+      "description": "Chemin absolu vers le fichier mnemo_persistence.json de Mnemo"
+    },
+    "hermes_path": {
+      "type": "string",
+      "description": "Chemin absolu vers le fichier MEMORY.md de HERMES"
+    },
+    "mimir_path": {
+      "type": "string",
+      "description": "Chemin absolu vers le fichier MEMORY_STATE.md de MIMIR"
+    },
+    "dax_db_path": {
+      "type": "string",
+      "description": "Chemin absolu vers la base de données DAX skills_database.db"
+    },
+    "ragx_vault_path": {
+      "type": "string",
+      "description": "Chemin absolu vers le vault RAGX sources (optionnel)"
+    }
+  },
+  "output": {
+    "type": "object",
+    "description": "MetaProcedureResult {executed_procedures: [], order_optimal: [], proofs_recorded: [], memoria_links: [], overall_ok: bool, timestamp_utc: str, hash_sha256: str}"
+  },
+  "stateless": true,
+  "max_lines": 100,
+  "dependencies": [],
+  "fallback": "stdlib only (sqlite3, hashlib, datetime, json, pathlib, re)",
+  "consumed_by": ["CTULU", "SKILLS", "NEXUS", "RATL-X"]
+}
