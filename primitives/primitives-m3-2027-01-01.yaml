@@ -1,0 +1,24 @@
+# Primitives M3 proposées, analyse conversation 2027-01-01, arbitrage Geri
+# Statut proposed, non canonique sans vérification ENV2.
+primitives:
+  - name: preuve-recalculee
+    entree: source actuelle
+    sortie: verdict, hash, date
+  - name: liaison-prouvee
+    entree: composants déclarés
+    sortie: liaison réelle, exit codes, écarts
+  - name: ecart-nomme
+    entree: défaut observé
+    sortie: cause, détecteur, gate, clôture
+  - name: facette-requete
+    entree: ensembles, strate, structurel
+    sortie: intersection, soustraction, multi-appartenance
+  - name: gate-irreversible
+    entree: action proposée
+    sortie: veto, score, pilote borné, dossier Geri
+  - name: pointeur-resolu
+    entree: cible déclarée
+    sortie: résolution, validation, échec nommé
+  - name: transposition-souveraine
+    entree: source externe, plan repris
+    sortie: preuve propre, dépassement, RHAI et CUBE-A pour kovax
