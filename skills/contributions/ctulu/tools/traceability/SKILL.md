@@ -17,7 +17,7 @@ Fonctionnalités :
 
 ```bash
 # Construire le graphe
-python -m traceability build --roots D:\DevTools D:\DO\WEB --output .traceability/graph.json
+python -m traceability build --roots ${DEVTOOLS_HUB} ${ECOS_WEB} --output .traceability/graph.json
 
 # Valider la cohérence
 python -m traceability validate --graph .traceability/graph.json
