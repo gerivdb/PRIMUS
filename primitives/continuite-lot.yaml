@@ -1,0 +1,5 @@
+name: continuite-lot
+entree: lot graphe besoins
+sortie: rapport final unique preuve recalculée
+gate: irreversible seulement
+detecteur: plus d un rapport par lot
