@@ -5,7 +5,7 @@ description: |
   RAG Anything — Outil universel de Retrieval-Augmented Generation pour l'écosystème CTULU.
   Indexe, interroge, valide et exporte des chunks de connaissance depuis n'importe quelle source.
 allowed-tools: [read, write, edit, bash]
-metadata: {lang: python, target: D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\rag-anything}
+metadata: {lang: python, target: ${ECOS_ROOT}/L4-TOOLS/CTULU/tools/rag-anything}
 ---
 
 # SKILL.md — rag-anything
